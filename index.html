@@ -65,7 +65,9 @@ const levelEl = document.getElementById('level');
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx;
 function initAudio() {
-  if (!audioCtx) audioCtx = new AudioCtx();
+  if (!audioCtx) {
+    try { audioCtx = new AudioCtx(); } catch(e) { audioCtx = null; }
+  }
 }
 function playBeep(freq, dur, type='square', vol=0.06) {
   if (!audioCtx) return;
@@ -98,7 +100,8 @@ const tileColors = { [WALL]: '#b5651d', [STEEL]: '#888', [WATER]: '#1e3a5f' };
 
 let map = [];
 function generateMap() {
-  map = Array.from({length: ROWS}, () => Array(COLS).fill(EMPTY));
+  map = [];
+  for (let r = 0; r < ROWS; r++) map.push(new Array(COLS).fill(EMPTY));
   // border walls
   for (let c = 0; c < COLS; c++) map[0][c] = map[ROWS-1][c] = WALL;
   for (let r = 0; r < ROWS; r++) map[r][0] = map[r][COLS-1] = WALL;
